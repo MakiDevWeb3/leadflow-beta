@@ -139,3 +139,23 @@ Sources :
 - https://developers.cloudflare.com/pages/
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://vercel.com/legal/terms
+
+
+## Mise à jour UI et suppression des prospects (version 2)
+
+Cette version ajoute une interface mobile dédiée pour les fiches prospects, des notifications qui se ferment automatiquement, une icône SVG de marque et la suppression sécurisée des prospects par l'administrateur uniquement.
+
+### Mise à jour d'un projet Supabase déjà configuré
+
+1. Ouvre Supabase > SQL Editor.
+2. Copie-colle le contenu de `supabase/migrations/20261205_admin_delete_lead.sql`.
+3. Exécute la requête. Elle ajoute la fonction RPC `delete_lead`, qui vérifie le rôle administrateur côté serveur.
+4. Ne donne jamais de droits `DELETE` directs sur la table `leads` aux comptes apporteurs.
+
+### Personnaliser l'icône
+
+- Icône affichée dans l'onglet du navigateur : remplace `public/favicon.svg` par ton propre SVG en conservant ce chemin, ou modifie le lien `rel="icon"` dans `index.html`.
+- Icône affichée dans l'application : dans `src/App.tsx`, cherche `BriefcaseBusiness` dans l'import `lucide-react` et dans les éléments `brand-mark`. Tu peux le remplacer par une autre icône Lucide, par exemple `Building2`, `Network`, `Layers3` ou `ChartNoAxesCombined`.
+- Pour modifier la couleur de l'icône et son fond, cherche `.brand-mark` dans `src/style.css`.
+
+Après chaque modification : commit/push sur GitHub, puis Cloudflare Pages reconstruira le site automatiquement si le déploiement Git est activé.
