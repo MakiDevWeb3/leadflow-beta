@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase, configured, money, statusLabel, statuses, type Lead, type Profile } from "./lib";
-import { Activity, ArrowRight, BarChart3, BriefcaseBusiness, CircleDollarSign, ClipboardList, Download, LayoutDashboard, LogOut, Plus, Search, ShieldCheck, Users, X, Trash2, BriefcaseBusiness } from "lucide-react";
+import { Activity, ArrowRight, BarChart3, BriefcaseBusiness, CheckCircle2, CircleDollarSign, ClipboardList, Download, LayoutDashboard, LogOut, Plus, Search, ShieldCheck, Users, X, Trash2 } from "lucide-react";
 
 type Tab = "dashboard" | "leads" | "team" | "commissions" | "activity";
 const emptyForm = { company:"", contact_name:"", email:"", phone:"", service:"Site vitrine", estimated_value:"1000", source:"Instagram", notes:"" };
@@ -122,7 +122,7 @@ export default function App() {
   async function exportCsv() {
     const rows = leads.map(l=>[l.company,l.contact_name,l.email||"",l.phone||"",l.service,l.estimated_value,l.source,statusLabel[l.status]||l.status,l.assigned_to,l.created_at]);
     const csv = [["Entreprise","Contact","Email","Téléphone","Service","Valeur estimée","Source","Statut","Commercial","Créé le"],...rows]
-      .map(row=>row.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(";")).join("\n");
+      .map(row=>row.map(v=>`"${String(v??"").replace(/"/g, '""')}"`).join(";")).join("\n");
     const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
     const a=document.createElement("a"); a.href=url; a.download="leadflow-prospects.csv"; a.click(); URL.revokeObjectURL(url);
   }
